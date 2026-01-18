@@ -1,26 +1,43 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+body {
+  background-color: #f4f4f4;
+  color: #004b96;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Liquid Flow Animations */
+@keyframes flow {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-25%); } /* Moves Left */
+  100% { transform: translateX(0); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.animate-flow-slow {
+  animation: flow 8s ease-in-out infinite;
+}
+
+.animate-flow-fast {
+  animation: flow 5s ease-in-out infinite reverse; /* Moves Opposite direction */
+}
+
+/* Add this to the bottom of src/app/globals.css */
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1; /* Fade in quickly */
+  }
+  100% {
+    transform: translateY(120vh) rotate(360deg); /* Fall down & Rotate */
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-fall {
+  animation: fall linear infinite;
 }
